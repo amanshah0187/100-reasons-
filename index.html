@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Little Reasons | For Mishki</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#d6b36a;
+--lightgold:#f4dfad;
+--black:#09090b;
+--cream:#f7eddd;
+--muted:#b9a98a;
+}
+
+body{
+background:var(--black);
+color:var(--cream);
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(ellipse at top,#302315 0%,transparent 55%),
+radial-gradient(ellipse at bottom,#241321 0%,transparent 55%);
+z-index:-2;
+}
+
+#stars{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:25px 22px 65px;
+text-align:center;
+}
+
+.screen{display:none;animation:fade .8s ease}
+.screen.active{display:block}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.goldline{
+width:65px;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+margin:25px auto;
+}
+
+.kicker{
+font-family:'Cinzel',serif;
+font-size:10px;
+letter-spacing:4px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:39px;
+font-weight:400;
+line-height:1.3;
+}
+
+h1 em{color:var(--lightgold)}
+
+.subtitle{
+color:#c7b9a5;
+font-size:12px;
+line-height:2;
+font-weight:300;
+margin:20px auto;
+max-width:340px;
+}
+
+button{
+background:linear-gradient(135deg,#a77b3e,#e8ca89,#b68b4b);
+color:#17110a;
+border:none;
+padding:15px 24px;
+font-family:'Cinzel',serif;
+font-size:10px;
+letter-spacing:2px;
+cursor:pointer;
+margin:12px 5px;
+transition:.3s;
+}
+
+button:hover{transform:translateY(-3px);box-shadow:0 8px 25px #d6b36a44}
+
+button.outline{
+background:transparent;
+border:1px solid var(--gold);
+color:var(--lightgold);
+}
+
+.hero{
+min-height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.crown{font-size:42px;color:var(--gold);margin-bottom:25px}
+
+.gift{
+font-size:100px;
+margin:35px;
+cursor:pointer;
+animation:float 3s infinite ease-in-out;
+filter:drop-shadow(0 0 25px #d6b36a66);
+}
+
+@keyframes float{
+50%{transform:translateY(-13px)}
+}
+
+.card{
+background:linear-gradient(145deg,#ffffff0c,#ffffff03);
+border:1px solid #d6b36a55;
+padding:27px 20px;
+margin:22px 0;
+box-shadow:0 15px 40px #0008;
+}
+
+.card p{
+font-family:'Playfair Display',serif;
+font-size:17px;
+line-height:1.9;
+color:#f1e5d2;
+}
+
+.note-number{
+font-family:'Cinzel',serif;
+font-size:11px;
+letter-spacing:4px;
+color:var(--gold);
+margin-bottom:24px;
+}
+
+.note-text{
+font-family:'Playfair Display',serif;
+font-size:23px;
+line-height:1.7;
+min-height:130px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.note-footer{
+font-size:9px;
+letter-spacing:3px;
+color:var(--muted);
+margin-top:20px;
+}
+
+.counter{
+font-family:'Cinzel',serif;
+font-size:11px;
+color:var(--gold);
+letter-spacing:3px;
+margin:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+margin:25px 0;
+}
+
+.envelope{
+aspect-ratio:1;
+background:linear-gradient(145deg,#282018,#14110d);
+border:1px solid #b99454;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+cursor:pointer;
+transition:.3s;
+}
+
+.envelope:hover{
+background:#49351c;
+transform:scale(1.05);
+}
+
+.envelope.opened{
+background:#d6b36a;
+color:#100d08;
+}
+
+.memory{
+text-align:left;
+display:flex;
+gap:15px;
+align-items:center;
+padding:17px 0;
+border-bottom:1px solid #d6b36a30;
+}
+
+.memory:last-child{border:0}
+.memory .emoji{font-size:26px}
+.memory strong{
+display:block;
+color:var(--gold);
+font-size:12px;
+margin-bottom:5px;
+}
+.memory p{
+font-size:11px;
+line-height:1.8;
+color:#cdbfae;
+}
+
+.letter{
+text-align:left;
+font-family:'Playfair Display',serif;
+font-size:16px;
+line-height:2;
+color:#e9d9c5;
+}
+
+.letter em{color:var(--lightgold)}
+
+.heart{
+font-size:75px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.15)}
+}
+
+.footer{
+font-family:'Cinzel',serif;
+font-size:9px;
+letter-spacing:3px;
+color:#927e5e;
+margin-top:35px;
+}
+
+.popup{
+position:fixed;
+inset:0;
+background:#000d;
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:22px;
+}
+
+.popup.show{display:flex}
+
+.popup-card{
+width:100%;
+max-width:380px;
+background:linear-gradient(145deg,#211b13,#0d0c0a);
+border:1px solid var(--gold);
+padding:35px 23px;
+text-align:center;
+animation:fade .4s;
+}
+
+.popup-card .message{
+font-family:'Playfair Display',serif;
+font-size:21px;
+line-height:1.8;
+color:var(--lightgold);
+margin:25px 0;
+}
+
+.progress{
+display:flex;
+justify-content:center;
+gap:7px;
+margin:30px 0;
+}
+
+.dot{
+width:18px;
+height:3px;
+background:#ffffff20;
+}
+
+.dot.active{background:var(--gold)}
+
+input{
+background:#17130d;
+border:1px solid #b99454;
+padding:13px;
+color:var(--cream);
+width:100%;
+margin-top:15px;
+text-align:center;
+font-family:'Poppins',sans-serif;
+outline:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<!-- HOME -->
+<section class="screen active" id="s0">
+<div class="hero">
+<div class="crown">♕</div>
+<div class="kicker">A PRIVATE COLLECTION OF LOVE</div>
+<h1>100 Little Reasons<br><em>Why You're Special</em></h1>
+<div class="goldline"></div>
+<p class="subtitle">
+A hundred little notes<br>
+A hundred little smiles<br>
+And one very special person
+</p>
+<div class="gift" onclick="go(1)">🎁</div>
+<div class="kicker">EXCLUSIVELY FOR MISHKI</div>
+<button onclick="go(1)">OPEN YOUR GIFT ✧</button>
+<div class="footer">MADE WITH LOVE BY AMAN</div>
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="screen" id="s1">
+<div class="kicker">CHAPTER I · A LITTLE SURPRISE</div>
+<div style="font-size:65px;margin:30px">💌</div>
+<h1>Dear <em>Mishki</em></h1>
+<div class="goldline"></div>
+<div class="card">
+<p>
+I made something for you<br><br>
+Not something expensive<br>
+Not something ordinary<br><br>
+But 100 little reminders of how special you are to me<br><br>
+Every note has a little piece of appreciation for you
+</p>
+</div>
+<button onclick="go(2)">DISCOVER YOUR NOTES →</button>
+</section>
+
+<!-- NOTES GRID -->
+<section class="screen" id="s2">
+<div class="kicker">CHAPTER II · YOUR LITTLE TREASURES</div>
+<h1>100 Little <em>Notes</em></h1>
+<p class="subtitle">Tap any golden envelope to open a little message from me</p>
+<div class="counter" id="openedCounter">0 / 100 OPENED</div>
+<div class="grid" id="noteGrid"></div>
+<button onclick="openRandom()">SURPRISE ME ✨</button>
+<button class="outline" onclick="go(3)">CONTINUE →</button>
+</section>
+
+<!-- MEMORIES -->
+<section class="screen" id="s3">
+<div class="kicker">CHAPTER III · OUR STORY</div>
+<h1>Our Little <em>Memories</em></h1>
+<div class="goldline"></div>
+<div class="card">
+<div class="memory">
+<div class="emoji">💌</div>
+<div>
+<strong>28 November 2025</strong>
+<p>The day our first conversation began</p>
+</div>
+</div>
+<div class="memory">
+<div class="emoji">❤️</div>
+<div>
+<strong>26 January 2026</strong>
+<p>The beginning of our beautiful relationship</p>
+</div>
+</div>
+<div class="memory">
+<div class="emoji">🌷</div>
+<div>
+<strong>Every Little Moment</strong>
+<p>Every conversation, every laugh and every memory</p>
+</div>
+</div>
+<div class="memory">
+<div class="emoji">✨</div>
+<div>
+<strong>Our Future</strong>
+<p>More memories and beautiful days ahead</p>
+</div>
+</div>
+</div>
+<button onclick="go(4)">READ MY LETTER →</button>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="s4">
+<div class="kicker">CHAPTER IV · FROM MY HEART</div>
+<div style="font-size:55px;margin:20px">✉️</div>
+<h1>A Letter <em>For You</em></h1>
+<div class="goldline"></div>
+<div class="card">
+<div class="letter">
+Dear Mishki,<br><br>
+
+Sometimes I wish I could show you how special you are through my eyes because words can never fully explain it<br><br>
+
+I love the little things about you your smile your cute reactions your random talks and even those silly moments when we laugh for no reason<br><br>
+
+You have become someone whose happiness genuinely matters to me and I hope you never forget that your dreams your feelings and your happiness are important<br><br>
+
+I know we won't have perfect days all the time but I hope we always choose understanding respect honesty and kindness<br><br>
+
+I don't need every day to be perfect I just hope we keep making beautiful memories together<br><br>
+
+<em>Thank you for being you</em><br><br>
+
+With love<br>
+<em>Your Aman ♡</em>
+</div>
+</div>
+<button onclick="go(5)">ONE LAST SURPRISE →</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="s5">
+<div class="hero">
+<div class="kicker">THE LAST LITTLE REMINDER</div>
+<div class="heart">❤️</div>
+<h1>You're My<br><em>Favourite Person</em></h1>
+<div class="goldline"></div>
+<div class="card">
+<p>
+If these 100 notes could tell you just one thing<br><br>
+It would be this<br><br>
+You are appreciated<br>
+You are important<br>
+You deserve happiness<br><br>
+And I'm genuinely grateful to have you in my life
+<br><br>
+<span style="color:#e5c47e">I LOVE YOU MISHKI ♡</span>
+</p>
+</div>
+<div class="footer">A LITTLE WORLD MADE JUST FOR YOU</div>
+<button onclick="go(2)">READ THE NOTES AGAIN ↻</button>
+</div>
+</section>
+
+<div class="progress" id="progress">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+<!-- NOTE POPUP -->
+<div class="popup" id="popup" onclick="closeOutside(event)">
+<div class="popup-card">
+<div class="kicker" id="popupNumber">NOTE 001</div>
+<div style="font-size:36px">✦</div>
+<div class="message" id="popupMessage"></div>
+<div class="goldline"></div>
+<div class="note-footer">A LITTLE REMINDER FROM AMAN</div>
+<button onclick="closePopup()">CLOSE ✧</button>
+</div>
+</div>
+
+<script>
+
+const notes=[
+"Your smile has a way of making an ordinary day feel brighter.",
+"I love how your little messages can turn my mood around.",
+"You deserve kindness, patience, and happiness every day.",
+"One of my favourite things is hearing about your day.",
+"You make even the simplest conversations feel memorable.",
+"I appreciate the person you are, exactly as you are.",
+"Your laugh is one of the sweetest sounds to me.",
+"I hope you never forget how much you are valued.",
+"You have a lovely way of making small moments special.",
+"I'm grateful for every happy memory we've made.",
+"Your dreams matter, and I'll always cheer you on.",
+"I love the little details that make you uniquely you.",
+"You deserve to feel proud of yourself, even on ordinary days.",
+"Talking with you is a lovely part of my day.",
+"I hope today gives you a hundred reasons to smile.",
+"You bring a little extra colour into my everyday life.",
+"I admire the way you keep being yourself.",
+"Your happiness is worth celebrating.",
+"I'm glad our paths crossed.",
+"You make sweet memories without even trying.",
+"I hope you always feel comfortable being yourself around me.",
+"Your opinions and feelings deserve to be heard.",
+"I love learning new little things about you.",
+"Even a simple hello from you can feel special.",
+"You deserve all the good things you work towards.",
+"I appreciate your thoughtful side.",
+"You have your own kind of magic.",
+"I hope you see the good in yourself that I see in you.",
+"Thank you for sharing your time with me.",
+"You make random moments worth remembering.",
+"I'm proud of you for the effort you put into things.",
+"Your kindness never goes unnoticed.",
+"I love the way you can make me laugh.",
+"You deserve gentle words, especially on difficult days.",
+"I hope you always make time for the things you love.",
+"You are more than one bad day or one difficult moment.",
+"I'm thankful for every conversation, big or small.",
+"You make the world feel a little less ordinary.",
+"I hope your plans turn into beautiful memories.",
+"Your little reactions are always adorable.",
+"I respect your individuality and the things that make you different.",
+"You deserve support while chasing your goals.",
+"I like discovering your favourite things.",
+"May you always have reasons to feel hopeful.",
+"I'm happy we get to create memories together.",
+"You are worthy of care and respect every day.",
+"I hope you never feel you have to pretend to be someone else.",
+"Your presence makes a difference.",
+"I love learning something new about you.",
+"Thank you for being part of my story.",
+"I hope you have a peaceful and happy day.",
+"Your excitement about little things is lovely.",
+"I appreciate your honesty.",
+"You deserve people who listen and understand.",
+"I hope you keep believing in your abilities.",
+"Some of my favourite memories are the simple ones with you.",
+"You make a good day even better.",
+"I'm cheering for your goals and dreams.",
+"Your smile deserves to appear often.",
+"I'm grateful for the trust we build with each other.",
+"You deserve to be celebrated for who you are.",
+"I hope you always feel safe to share what's on your mind.",
+"You make ordinary conversations feel like little treasures.",
+"I admire your courage to keep trying.",
+"Your happiness matters, even in the smallest moments.",
+"I love that we can laugh about silly things.",
+"I hope you find something beautiful in today.",
+"You deserve rest when you need it and encouragement when you try again.",
+"I'm thankful for the memories we've collected so far.",
+"Your dreams are worth taking one step at a time.",
+"You have a lovely way of being unforgettable.",
+"I hope you always know that your voice matters.",
+"I appreciate the little ways you show you care.",
+"May your future be full of opportunities and joy.",
+"You deserve relationships built on respect.",
+"I'm glad I get to know you more with time.",
+"Your happiness is never something to take for granted.",
+"I hope you have a reason to laugh today.",
+"You are allowed to grow, change, and discover new things.",
+"I admire the things you care about.",
+"Thank you for the smiles you've brought into my days.",
+"You deserve to be spoken to with gentleness.",
+"I hope you always make space for your own happiness.",
+"Every shared memory adds something lovely to our story.",
+"You make the little things feel meaningful.",
+"I'm rooting for your goals and your confidence.",
+"Your personality is what makes you special.",
+"I hope you feel appreciated not just today, but often.",
+"Thank you for being wonderfully yourself.",
+"I like the small traditions we create together.",
+"You deserve to feel seen and understood.",
+"I hope tomorrow brings you something to look forward to.",
+"Your thoughts are important to me.",
+"I'm grateful for the chance to share little moments with you.",
+"You deserve a life filled with laughter, learning, and love.",
+"I hope you never underestimate your own potential.",
+"Whatever today looks like, I hope you're kind to yourself.",
+"Here's to more smiles, more memories, and more reasons to celebrate you."
+];
+
+const grid=document.getElementById("noteGrid");
+const opened=new Set();
+
+notes.forEach((note,i)=>{
+const box=document.createElement("div");
+box.className="envelope";
+box.innerHTML="✉";
+box.onclick=()=>openNote(i);
+grid.appendChild(box);
+});
+
+function openNote(i){
+document.getElementById("popupNumber").innerText=
+"NOTE "+String(i+1).padStart(3,"0");
+document.getElementById("popupMessage").innerText=notes[i];
+document.getElementById("popup").classList.add("show");
+
+if(!opened.has(i)){
+opened.add(i);
+grid.children[i].classList.add("opened");
+grid.children[i].innerHTML="✓";
+document.getElementById("openedCounter").innerText=
+opened.size+" / 100 OPENED";
+}
+}
+
+function openRandom(){
+let remaining=notes.map((_,i)=>i).filter(i=>!opened.has(i));
+let index=remaining.length?
+remaining[Math.floor(Math.random()*remaining.length)]:
+Math.floor(Math.random()*100);
+openNote(index);
+}
+
+function closePopup(){
+document.getElementById("popup").classList.remove("show");
+}
+
+function closeOutside(e){
+if(e.target.id==="popup")closePopup();
+}
+
+function go(n){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+n).classList.add("active");
+document.querySelectorAll(".dot").forEach((d,i)=>{
+d.classList.toggle("active",i===n);
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closePopup();
+});
+
+// GOLDEN STAR BACKGROUND
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+stars=Array.from({length:90},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.5,
+a:Math.random()*6
+}));
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+stars.forEach(s=>{
+s.a+=.015;
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(225,190,120,${(Math.sin(s.a)+1)/3})`;
+ctx.fill();
+});
+requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener("resize",resize);
+animate();
+
+</script>
+</body>
+</html>
